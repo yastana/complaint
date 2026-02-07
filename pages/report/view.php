@@ -1,0 +1,158 @@
+<style>
+    /* Premium Report Page Styles */
+    .report-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); /* Green Theme */
+        padding: 20px;
+        border-radius: 15px;
+        color: white;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .report-title h2 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.8rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .report-title p {
+        margin: 5px 0 0;
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: 1px solid transparent;
+    }
+
+    .status-pending { background-color: #fff3cd; color: #856404; border-color: #ffeeba; } /* Gold Light */
+    .status-progress { background-color: #cce5ff; color: #004085; border-color: #b8daff; } /* Blue Light */
+    .status-completed { background-color: #d1e7dd; color: #0f5132; border-color: #badbcc; } /* Green Light */
+    .status-cancelled { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+
+    .custom-table th {
+        background-color: #f8f9fc;
+        color: #555;
+        font-weight: 700;
+    }
+
+    /* Timeline Styles */
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+        border-left: 2px solid #e3e6f0;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -36px;
+        top: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #e3e6f0;
+        transition: all 0.3s;
+    }
+
+    .timeline-item.active::before {
+        background: #FFD700; /* Gold Active Dot */
+        border-color: #FFD700;
+        box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+    }
+
+    .timeline-date {
+        font-size: 0.85rem;
+        color: #858796;
+        margin-bottom: 5px;
+    }
+
+    .timeline-content {
+        background: #f8f9fc;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .timeline-item.active .timeline-content {
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border-left: 4px solid #198754; /* Green Border */
+    }
+</style>
+
+<script src="pages/report/view.js"></script>
+
+<div class="report-card">
+    <div class="report-header">
+        <div class="report-title">
+            <h2><i class="fas fa-file-alt me-2"></i> รายงานและการติดตามผล</h2>
+            <p>ติดตามสถานะและรายละเอียดเรื่องร้องเรียนทั้งหมด</p>
+        </div>
+        <div>
+            <button class="btn btn-light text-success fw-bold rounded-pill px-3 shadow-sm" onclick="select_complaint()">
+                <i class="fas fa-sync-alt me-1"></i> รีเฟรช
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th width="5%" class="text-center">#</th>
+                    <th width="10%">รูปภาพ</th>
+                    <th width="20%">หัวข้อเรื่อง</th>
+                    <th width="25%">รายละเอียด</th>
+                    <th width="15%" class="text-center">สถานะ</th>
+                    <th width="15%" class="text-center">วันที่แจ้ง</th>
+                    <th width="10%" class="text-center">ติดตาม</th>
+                </tr>
+            </thead>
+            <tbody id="tbody_report">
+                <!-- Data loaded via AJAX -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Tracking Modal -->
+<div class="modal fade" id="trackingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header text-white" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 20px 20px 0 0;">
+                <h5 class="modal-title"><i class="fas fa-route me-2"></i> ติดตามสถานะ</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="timeline" id="timeline_content">
+                    <!-- Timeline items generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
